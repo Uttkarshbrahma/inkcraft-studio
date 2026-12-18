@@ -1,0 +1,8 @@
+frontend/
+.git/
+__pycache__/
+*.pyc
+*.apk
+data/uploads/
+data/outputs/
+data/handwriting.db

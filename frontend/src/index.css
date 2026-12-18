@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .font-editorial {
+    font-family: "Instrument Serif", Georgia, serif;
+  }
+
+  .font-mono-tech {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  .font-handwriting {
+    font-family: "Homemade Apple", cursive;
+  }
+}
+
+/* Light Mode: Warm Champagne & Prussian Navy */
+.theme-light {
+  color-scheme: light;
+  --bg-canvas: linear-gradient(135deg, #efece6 0%, #e3e6ec 55%, #ece6dc 100%);
+  --glass-bg: rgba(255, 255, 255, 0.68);
+  --glass-bg-strong: rgba(255, 255, 255, 0.84);
+  --glass-sub: rgba(244, 242, 237, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.82);
+  --glass-hairline: rgba(20, 20, 19, 0.11);
+  --text-primary: #141413;
+  --text-muted: #52504c;
+  --accent: #1e3a5f;
+  --accent-hover: #152944;
+  --accent-text: #1e3a5f;
+  --accent-soft: rgba(30, 58, 95, 0.1);
+  --success-text: #1b5e3f;
+  --input-bg: rgba(255, 255, 255, 0.88);
+  --pill-bg: rgba(232, 229, 222, 0.85);
+  --btn-sec-bg: rgba(255, 255, 255, 0.82);
+  --btn-sec-hover: rgba(255, 255, 255, 0.98);
+  --dropzone-bg: rgba(255, 255, 255, 0.55);
+  --dropzone-border: rgba(20, 20, 19, 0.22);
+  --modal-bg: rgba(255, 255, 255, 0.94);
+  --desk-bg: rgba(226, 223, 216, 0.6);
+  --desk-dot: rgba(82, 80, 76, 0.22);
+}
+
+/* Dark Mode: Obsidian Graphite & Crisp Silver-Cobalt */
+.theme-dark {
+  color-scheme: dark;
+  --bg-canvas: linear-gradient(135deg, #0e1015 0%, #151922 55%, #10131a 100%);
+  --glass-bg: rgba(28, 32, 42, 0.72);
+  --glass-bg-strong: rgba(22, 25, 34, 0.88);
+  --glass-sub: rgba(18, 21, 28, 0.74);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-hairline: rgba(255, 255, 255, 0.12);
+  --text-primary: #f4f5f7;
+  --text-muted: #9ca3af;
+  --accent: #3b6ea5;
+  --accent-hover: #4b82bd;
+  --accent-text: #7cb3f0;
+  --accent-soft: rgba(79, 131, 204, 0.18);
+  --success-text: #6ee7b7;
+  --input-bg: rgba(16, 19, 26, 0.82);
+  --pill-bg: rgba(38, 43, 56, 0.85);
+  --btn-sec-bg: rgba(38, 43, 56, 0.78);
+  --btn-sec-hover: rgba(49, 55, 71, 0.95);
+  --dropzone-bg: rgba(20, 24, 33, 0.62);
+  --dropzone-border: rgba(255, 255, 255, 0.2);
+  --modal-bg: rgba(24, 28, 37, 0.96);
+  --desk-bg: rgba(14, 17, 23, 0.72);
+  --desk-dot: rgba(156, 163, 175, 0.18);
+}
+
+.studio-shell {
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: background 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+}
+
+.glass-nav,
+.glass-bottom-nav,
+.glass-card,
+.glass-subcard,
+.glass-input,
+.glass-pill,
+.glass-btn-sec,
+.glass-dropzone,
+.glass-modal {
+  transition:
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    color 0.28s ease,
+    box-shadow 0.35s ease;
+}
+
+.glass-nav {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border-bottom: 1px solid var(--glass-hairline);
+  padding-top: max(env(safe-area-inset-top, 0px), 12px);
+}
+
+@media (min-width: 640px) {
+  .glass-nav {
+    padding-top: 0;
+  }
+}
+
+.glass-bottom-nav {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border-top: 1px solid var(--glass-hairline);
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(26px) saturate(175%);
+  -webkit-backdrop-filter: blur(26px) saturate(175%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 30px -10px rgba(0, 0, 0, 0.12);
+}
+
+.glass-subcard {
+  background: var(--glass-sub);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-hairline);
+}
+
+.glass-pill {
+  background: var(--pill-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--glass-hairline);
+}
+
+.glass-btn-sec {
+  background: var(--btn-sec-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--glass-hairline);
+}
+
+.glass-btn-sec:hover:not(:disabled) {
+  background: var(--btn-sec-hover);
+}
+
+.glass-dropzone {
+  background: var(--dropzone-bg);
+  border-color: var(--dropzone-border);
+  color: var(--text-primary);
+}
+
+.glass-modal {
+  background: var(--modal-bg);
+  backdrop-filter: blur(26px) saturate(175%);
+  -webkit-backdrop-filter: blur(26px) saturate(175%);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+}
+
+.glass-input {
+  background: var(--input-bg);
+  border: 1px solid var(--glass-hairline);
+  color: var(--text-primary);
+}
+
+.glass-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.75;
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.btn-accent {
+  background-color: var(--accent);
+  color: #ffffff;
+  transition: background-color 0.2s ease, transform 0.12s ease;
+}
+
+.btn-accent:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-accent {
+  color: var(--accent-text);
+}
+
+.text-success {
+  color: var(--success-text);
+}
+
+.bg-accent-soft {
+  background-color: var(--accent-soft);
+}
+
+.bg-checkerboard {
+  background-color: #fafaf8;
+  background-image:
+    linear-gradient(45deg, #eae8e1 25%, transparent 25%),
+    linear-gradient(-45deg, #eae8e1 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #eae8e1 75%),
+    linear-gradient(-45deg, transparent 75%, #eae8e1 75%);
+  background-size: 12px 12px;
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+}
+
+.bg-desk-dots {
+  background-color: var(--desk-bg);
+  background-image: radial-gradient(var(--desk-dot) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.glyph-tile {
+  content-visibility: auto;
+  contain-intrinsic-size: 72px 88px;
+}
+
+/* Smooth circular View Transition sweep when toggling Light/Dark mode */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-radial-reveal 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes theme-radial-reveal {
+  from {
+    clip-path: circle(0px at var(--theme-x, 90%) var(--theme-y, 32px));
+  }
+  to {
+    clip-path: circle(150vmax at var(--theme-x, 90%) var(--theme-y, 32px));
+  }
+}

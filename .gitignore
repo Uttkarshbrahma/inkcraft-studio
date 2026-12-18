@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+*.apk
+frontend/node_modules/
+frontend/dist/
+frontend/android/.gradle/
+frontend/android/build/
+frontend/android/app/build/
+data/uploads/
+data/outputs/
+data/glyphs/
+data/handwriting.db
+data/backend_autostart.log
+demo_paper.png
+output_lines.png
